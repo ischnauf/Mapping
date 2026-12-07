@@ -208,6 +208,7 @@
             padding: 0 10px 0 15px;
             font-size: 1.2vw;
             overflow-y: scroll;
+            color: #525d76;
         }
     </style>
 </head> 
@@ -243,15 +244,15 @@
 
     <div class="info">
         <div class="layers">
-            <p>This 3D model of the view from the Sahale Arm in the North Cascades was created with the self-imposed limitation of only using QGIS 3D View and layers I could create from a DTM and DSM downloaded from the <a href="https://lidarportal.dnr.wa.gov/" target="_blank">Washington State DNR Lidar Portal</a>. While this model could absolutely be made more accurate using imagery, more in-depth flow models that take into account multiple data sources, and rendering textures in Blender or Illustrator, I wanted to see how far I could stretch the limitation of minimal data to imitate a photo I took while hiking.</p>
+            <p>This 3D model of the view from the Sahale Arm in the North Cascades was created with the self-imposed limitation of using only QGIS 3D View and layers I could create from a DTM and DSM downloaded from the <a href="https://lidarportal.dnr.wa.gov/" target="_blank">Washington State DNR Lidar Portal</a>. While this model could absolutely be made more accurate using imagery, more in-depth flow models that take into account multiple data sources, and rendering textures in Blender or Illustrator, I wanted to see how far I could stretch the limitation of minimal data to imitate a photo I took while hiking.</p>
             <p>The contributing raster layers include:</p>
             <ul>
                 <li>DSM Hillshade</li>
                 <li>DTM - gradient by elevation</li>
-                <li>Aspect - 0 degree for lakes</li>
+                <li>Aspect - Flat aspect for lakes</li>
                 <li>Tree Cover - DSM minus DTM</li>
-                <li>Alpine Scrub/Grasses - factors of elevation, slope, curvature, topographic position</li>
-                <li>Snow Cover - factors of elevation, slope, aspect, curvature, topographic position</li>
+                <li>Alpine Scrub/Grasses - factors of elevation, slope, curvature, and topographic position from DTM</li>
+                <li>Snow Cover - factors of elevation, slope, aspect, curvature, and topographic position from DTM</li>
                 <li>Shadows - DTM date/time shadow mask</li>
                 <li>Atmospheric Haze - distance from camera position in 3D view</li>
             </ul>
