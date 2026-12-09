@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NYC Bagels</title> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="image" property="og:image" content="">
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@^6.21.0/dist/maplibre-gl.css"/>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/scrollama/3.2.0/scrollama.min.js"></script>
+    <style>
+
+    /*heading*/
+        @font-face {
+            font-family: 'westfalia';
+            src: url(index/westfaliav2-regular.woff);
+        }
+        @font-face {
+            font-family: 'patrickhand';
+            src: url(index/PatrickHand-Regular.ttf);
+        }
+        @font-face {
+            font-family: 'Chomsky';
+            src: url(nycbagels/Chomsky-8MOa2.otf);
+        }
+        @font-face {
+            font-family: 'PT Serif';
+            src: url(nycbagels/PTSerif-Regular.ttf);
+        }
+        @font-face {
+            font-family: 'PT Italic';
+            src: url(nycbagels/PTSerif-Italic.ttf);
+        }
+        body{
+            position: absolute;
+            width: 100vw;
+            height: auto;
+            top: 0vw;
+            left: 0vh;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            background-color: #FCF5EB;
+            background-image: url("index/dotcrossdark.png");
+            background-size: auto;
+            background-repeat: repeat;
+        }
+        .heading{
+            position: absolute;
+            background-color: #FCF5EB;
+            width: 100vw;
+            height: 5vh;
+            top: 0px;
+            left: 0px;
+            border-bottom: 2px solid #6f7b97;
+            color: #525d76;
+            z-index: 99999;
+        }
+        .name{
+            position: absolute;
+            width: 50vw;
+            height: 5vh;
+            left: 0vw;
+            top: 0vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: "westfalia";
+            font-size: 3.5vh;
+        }
+        .links{
+            position: absolute;
+            width: 50vw;
+            height: 5vh;
+            right: 0vw;
+            top: 0vh;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            font-family: "patrickhand";
+            font-size: 2.5vh;
+        }
+        a{
+            color: #525d76;
+            text-decoration: none;
+        }
+        a:hover{
+            color: #899dcd;
+        }
+
+    /*story map*/
+        .storymap{
+            position: absolute;
+            width: 100vw;
+            height: 95vh;
+            left: 0px;
+            top: 5vh;
+            overflow-x: hidden;
+            overflow-y: scroll;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f6ef ;
+        }
+        .intro{
+            width: 100vw;
+            height: auto;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        h1{
+            position: static;
+            font-family: 'Chomsky';
+            font-size: 8vh;
+            text-align: center;
+            width: 98vw;
+            margin: 0;
+            border-bottom: 4px solid;
+        }
+        h2{
+            position: static;
+            font-family: 'PT Serif';
+            font-size: 2vh;
+            text-align: center;
+            width: 98vw;
+            margin: 0; 
+            border-bottom: 2px solid;
+        }
+        h2 a{
+            color: black;
+        }
+
+        .history{
+            width: 100vw;
+            height: auto;
+            display: flex;
+            justify-content: center;
+        }
+        .bagelinfo{
+            width: 98vw;
+            display: flex;
+            flex-direction: row;
+            border-bottom: 2px solid;
+            align-items: center;
+        }
+        .bagel-photo{
+            position: static;
+            width: 28vw;
+            height: 38vw;
+            margin: 3vw 4vw 3vw 3vw;
+        }
+        .article1{
+            width: 60vw;
+            height: auto;
+            display: flex;
+            flex-direction: column;
+        }
+        h3{
+            position: static;
+            font-family: 'PT Italic';
+            font-size: 4vh;
+            text-align: center;
+            width: 60vw;
+            border-bottom: 1px solid;
+        }
+        .article1-text{
+            width: 60vw;
+            height: auto;
+            display: flex;
+            flex-direction: row;
+        }
+        p{
+            position: static;
+            font-family: 'PT Serif';
+            font-size: 2vh;
+            text-align: left;
+            width: 60vw;
+            margin: 10px 10px 10px 10px;
+            
+        }
+
+        .bagelmap {
+            position: relative;
+        }
+        #map {
+            position: sticky;
+            top: 0;
+            height: 95vh;
+            width: 95vw; 
+            z-index: 1; 
+            margin: 2vw 2vw 2vw 2vw;
+        }
+        #story { 
+            position: relative; 
+            z-index: 2; 
+            width: 35%; 
+            max-width: 30vw; 
+            margin-left: 4%; 
+            margin-top: -95vh;
+            pointer-events: none; 
+        }
+        .step {
+            background: rgba(255, 255, 255, 0.92);
+            padding: 24px;
+            margin-bottom: 70vh; /* Space between scroll triggers */
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            pointer-events: auto;
+            opacity: 0.3;
+            transition: opacity 0.3s ease;
+        }
+        .step.is-active { opacity: 1; }
+        #story .step:first-child { margin-top: 10vh; }
+    </style>
+</head> 
+
+<body> 
+    <div class="heading">
+        <div class="name">
+            Ilana Schnaufer
+        </div>
+        <div class="links">
+            <a href="index.html">PROJECTS</a>
+            <a href="about.html">ABOUT</a>
+        </div>
+    </div>
+
+    <div class="storymap">
+
+        <div class="intro">
+            <h1>How Far am I from a Bagel in NYC?</h1>
+            <h2><a href="https://www.google.com/maps/d/u/0/viewer?hl=en&mid=1ickl3bor0Djz5lX_hYANE7qwJ4-GMLJK&ll=40.64046783148982%2C-73.69767498291095&z=10">Bagel shop locations as compiled in 2022 via Google Maps user and geocoded using Google's API.</a></h2>
+        </div>
+
+        <div class="history">
+            <div class="bagelinfo">
+                <img class="bagel-photo" src="nycbagels/bagel.jpeg">
+                <div class="article1">
+                    <h3>New York City Bagels Are a Cultural Institution</h3>
+                    <div class="article1-text">
+                        <p>&emsp; Across NYC, a person doesn't have to look far to find the quintessential New York bagel - dense and chewy, with a crispy exterior, 
+                            and stuffed with cream cheese, lox, eggs and cheese, or other fillings. The bagels have a history in the city of over a century; 
+                            their recipes were originally brought over by Jewish immigrants from Eastern Europe in the 1800s, who established so many bakeries
+                            that they formed bagel baker unions such as the Bagel Bakers Local 338. By the mid-20th century they were quickly increasing in 
+                            popularity among the general population, joining the classic pizza slice and hot dog as perfect on-the-go foods for New Yorkers.
+                            The bagel's signature taste and texture come from its unique creation process, which includes boiling in water with barley malt 
+                            to give its distinct flavor before baking on boards that have been wetted with water.
+                        
+                        </p>
+                        <p>&emsp; Today's bagels receive a multitude of toppings including sesame seeds, poppy seeds, cinnamon sugar, jalapenos, and onion, and
+                            are enjoyed by visitors from all over the world. There is no doubt that they are recognized as a signature food of New York;
+                            but what areas in the city have the best access, and where are the bagel deserts? Join me as I explore the city through the
+                            lens of bagel accessibility, and plan your next visit to maximize access to this iconic cuisine.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bagelmap">
+            <div id="map"></div>
+
+            <div id="story">
+                <div class="step" data-step="intro">
+                    <h3>The NYC Bagel Landscape</h3>
+                    <p>Exploring bagel accessibility across the five boroughs...</p>
+                </div>
+                <div class="step" data-step="distance">
+                    <h3>Distance from the closest bagel shop</h3>
+                    <p>This raster surface shows distance across the entire city to the closest bagel shop...</p>
+                </div>
+                <div class="step" data-step="naturalneighbor">
+                    <h3>Natural Neighbor Interpolation</h3>
+                    <p>The closest bagel shop interpolated from any point in the city...</p>
+                </div>
+                <div class="step" data-step="boroughs">
+                    <h3>Bagels by Borough</h3>
+                    <p>Coloring Boroughs by total bagel shop count...</p>
+                </div>
+                <div class="step" data-step="neighborhoods">
+                    <h3>Bagels by Neighborhood</h3>
+                    <p>Coloring neighborhoods by total bagel shop count...</p>
+                </div>
+                <div class="step" data-step="trains">
+                    <h3>Bagels by Train Lines</h3>
+                    <p>Which train lines have the most bagel shops along their routes...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script type="module">
+        import * as maplibregl from 'https://unpkg.com/maplibre-gl@^6.21.0/dist/maplibre-gl.mjs';
+
+        const map = new maplibregl.Map({
+            container: 'map',
+            style: 'https://tiles.openfreemap.org/styles/positron',
+            center: [-73.98, 40.75],
+            zoom: 11
+        });
+
+        map.on('load', () => {
+        // 1. Add Raster Distance Layer (exported as XYZ tiles)
+        map.addSource('bagel-distance', {
+            type: 'raster',
+            tiles: ['./tiles/distance/{z}/{x}/{y}.png'],
+            tileSize: 256
+        });
+
+        map.addLayer({
+            id: 'distance-layer',
+            type: 'raster',
+            source: 'bagel-distance',
+            paint: {
+            'raster-opacity': 0,
+            'raster-opacity-transition': { duration: 600 }
+            }
+        });
+
+        // 2. Add Neighborhood Polygons (Vector)
+        map.addSource('nyc-ntas', {
+            type: 'geojson',
+            data: './data/nyc_ntas_bagels.geojson'
+        });
+
+        map.addLayer({
+            id: 'nta-choropleth',
+            type: 'fill',
+            source: 'nyc-ntas',
+            paint: {
+            'fill-color': [
+                'interpolate', ['linear'], ['get', 'bagel_count'],
+                0, '#fef0d9',
+                3, '#fdcc8a',
+                8, '#fc8d59',
+                15, '#d7301f'
+            ],
+            'fill-opacity': 0,
+            'fill-opacity-transition': { duration: 600 }
+            }
+        });
+
+        // 3. Add Bagel Shop Points (Vector)
+        map.addSource('bagel-shops', {
+            type: 'geojson',
+            data: './data/nyc_bagels.geojson'
+        });
+
+        map.addLayer({
+            id: 'bagel-points',
+            type: 'circle',
+            source: 'bagel-shops',
+            paint: {
+            'circle-radius': 5,
+            'circle-color': '#8c2d04',
+            'circle-stroke-width': 1,
+            'circle-stroke-color': '#ffffff',
+            'circle-opacity': 0,
+            'circle-stroke-opacity': 0,
+            'circle-opacity-transition': { duration: 600 }
+            }
+        });
+
+        // Initialize Scrollama after layers exist
+        initScrollytelling();
+        });
+
+        function initScrollytelling() {
+        const scroller = window.scrollama();
+
+        // Define camera and layer states for each chapter
+        const chapters = {
+            intro: {
+            center: [-73.94, 40.80],
+            zoom: 9,
+            pitch: 0,
+            layers: { 'distance-layer': 0, 'nta-choropleth': 0, 'bagel-points': 0.9 }
+            },
+            distance: {
+            center: [-73.96, 40.72],
+            zoom: 12,
+            pitch: 30,
+            layers: { 'distance-layer': 0.75, 'nta-choropleth': 0, 'bagel-points': 0.4 }
+            },
+            neighborhoods: {
+            center: [-73.98, 40.76],
+            zoom: 11.5,
+            pitch: 0,
+            layers: { 'distance-layer': 0, 'nta-choropleth': 0.75, 'bagel-points': 0.9 }
+            }
+        };
+
+        scroller
+            .setup({
+            step: '.step',
+            container: '.storymap',
+            offset: 0.5 // Trigger when step hits middle of screen
+            })
+            .onStepEnter((response) => {
+            // Highlight active card
+            document.querySelectorAll('.step').forEach(el => el.classList.remove('is-active'));
+            response.element.classList.add('is-active');
+
+            const state = chapters[response.element.dataset.step];
+            if (!state) return;
+
+            // Smooth camera flight
+            map.flyTo({
+                center: state.center,
+                zoom: state.zoom,
+                pitch: state.pitch,
+                speed: 0.8
+            });
+
+            // Update layer opacities
+            map.setPaintProperty('distance-layer', 'raster-opacity', state.layers['distance-layer']);
+            map.setPaintProperty('nta-choropleth', 'fill-opacity', state.layers['nta-choropleth']);
+            map.setPaintProperty('bagel-points', 'circle-opacity', state.layers['bagel-points']);
+            map.setPaintProperty('bagel-points', 'circle-stroke-opacity', state.layers['bagel-points']);
+            });
+
+        window.addEventListener('resize', scroller.resize);
+        }
+
+
+    </script>
+
+</body> 
+
+</html>
