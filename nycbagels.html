@@ -9,7 +9,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/scrollama/3.2.0/scrollama.min.js"></script>
     <style>
 
-    /*heading*/
+    /*site heading*/
         @font-face {
             font-family: 'westfalia';
             src: url(index/westfaliav2-regular.woff);
@@ -87,7 +87,7 @@
             color: #899dcd;
         }
 
-    /*story map*/
+    /*story map general*/
         .storymap{
             position: absolute;
             width: 100vw;
@@ -180,6 +180,7 @@
         /*map and scrolling*/
         .bagelmap {
             position: relative;
+            padding-bottom: 20vh;
         }
         h4{
             position: static;
@@ -216,10 +217,16 @@
             pointer-events: auto;
             opacity: 0.3;
             transition: opacity 0.3s ease;
-            width: 40vw;
+            width: 38vw;
         }
         .step p{
-            width: 38vw;
+            width: 36vw;
+        }
+        .step a{
+            color: #8B4513;
+        }
+        .step a:hover{
+            color: #f6d2ab;
         }
         .step.is-active { opacity: 1; }
         #story .step:first-child { margin-top: 10vh; }
@@ -257,18 +264,6 @@
             height: 1vw;
             margin: 0 5px 0 0;
         }
-        .legend-gradient {
-            height: 12px;
-            width: 100%;
-            border-radius: 3px;
-            background: linear-gradient(to right, #be724d, #fff5e4);
-            margin-bottom: 4px;
-        }
-        .legend-labels {
-            display: flex;
-            justify-content: space-between;
-            font-size: 1vw;
-        }
 
         /*address search*/
         #address-search {
@@ -300,7 +295,7 @@
 
         <div class="intro">
             <h1>How Far am I from a Bagel in NYC?</h1>
-            <h2><a href="https://www.google.com/maps/d/u/0/viewer?hl=en&mid=1ickl3bor0Djz5lX_hYANE7qwJ4-GMLJK&ll=40.64046783148982%2C-73.69767498291095&z=10">Bagel shop locations as compiled in 2022</a> via Google Maps by <a href="https://www.bagelup.com/">BagelUp</a> and geocoded using Google's API.</a></h2>
+            <h2><a href="https://www.google.com/maps/d/u/0/viewer?hl=en&mid=1ickl3bor0Djz5lX_hYANE7qwJ4-GMLJK&ll=40.64046783148982%2C-73.69767498291095&z=10">Bagel shop locations as compiled in 2022</a> via Google Maps by <a href="https://www.bagelup.com/">BagelUp</a> and geocoded using Google's API.</h2>
         </div>
 
         <div class="history">
@@ -339,7 +334,7 @@
                 </div>
                 <div class="step" data-step="manhattan">
                     <h4>Manhattan: Bagel Central</h4>
-                    <p>&emsp; Right off the bat, it's easy to spot a high concentration of bagel shops in Manhattan. Not only is this borough an ideal spot for these restaurants due to high foot traffic and a concentration of office workers looking for a convenient breakfast as they hop off the train, but the Lower East Side is widely credited as the origin of bagels in the city.<br>&emsp; This area was densely populated by Eastern European Jewish immigrants during the late 19th and early 20th centuries and although those populations later largely moved on to outer boroughs, it appears Manhattan has held on to its early lead in establishing bagel shops with the densest concentration of any borough. While Manhattan has 99 bagel shops to Brooklyn's 142, it has a density of 4.33 bagels shops per square mile and Brooklyn has the next highest concentration at 2.05.</p>
+                    <p>&emsp; Right off the bat, it's easy to spot a high concentration of bagel shops in Manhattan. Not only is this borough an ideal spot for these restaurants due to high foot traffic from tourists and office workers looking for a convenient breakfast as they hop off the train, but the Lower East Side is widely credited as the origin of bagels in the city.<br>&emsp; This area was densely populated by Eastern European Jewish immigrants during the late 19th and early 20th centuries and although those populations later largely moved on to outer boroughs, it appears Manhattan has held on to its early lead in establishing bagel shops with the densest concentration of any borough. While Manhattan has 99 bagel shops to Brooklyn's 142, it has a density of 4.33 bagels shops per square mile and Brooklyn has the next highest concentration at 2.05.</p>
                 </div>
                 <div class="step" data-step="nearestneighbor">
                     <h4>Nearest Neighbor</h4>
@@ -352,17 +347,42 @@
                         <p id="search-status" role="status" aria-live="polite"></p>
                     </form>
                 </div>
-                <div class="step" data-step="boroughs">
-                    <h4>Bagels by Borough</h4>
-                    <p>Coloring Boroughs by total bagel shop count...</p>
-                </div>
                 <div class="step" data-step="neighborhoods">
-                    <h4>Bagels by Neighborhood</h4>
-                    <p>Coloring neighborhoods by total bagel shop count...</p>
+                    <h4>Welcome to the Bagelhood</h4>
+                    <p>&emsp; Which neighborhoods have the most bagels and which are bagel deserts?<br>&emsp; While Manhattan won out for density, if you're looking to be in a neighborhood with the sheer highest number of bagel shops there's no better place to be than Brooklyn's <a href="#bay-ridge" id="bay-ridge-link">Bay Ridge</a> or <a href="#park-slope" id="park-slope-link">Park Slope</a>! Bay Ridge has 12 shops alone, giving plenty of opportunities to grab a fresh, warm bagel.<br>&emsp; In contrast, areas like Northeast Brooklyn and eastern Queens are sparse and the Bronx is practically a bagel desert with only a few oases in the borough, typically requiring a bit more effort to get to the treat. For visitors to the Bronx who still want to partake in this culinary tradition, the main cluster is around the <a href="#riverdale-spuyten-duyvil" id="riverdale-spuyten-duyvil-link">Riverdale-Spuyten Duyvil</a> neighborhood.</p>
                 </div>
                 <div class="step" data-step="trains">
-                    <h4>Bagels by Train Lines</h4>
-                    <p>Which train lines have the most bagel shops along their routes...</p>
+                    <h4>Bagels Underground</h4>
+                    <p>&emsp; While New York is a walking city, sometimes your feet hurt and you want to maximize your bagel access via train. When we examine how many bagel shops each line has within 500ft of its stations, the F and R lines pull ahead with 13 bagel shops each. Select each line to view only the bagel shops it contains along its route... and maybe when you're hungry avoid lines like the 2 or D that travel long distances with only 1 or 2 bagel shops within 500ft of their stops.<br>
+                    &emsp; <label for="train-route">Choose a subway line:</label>
+                    <select id="train-route">
+                        <option value="">All lines</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="A">A</option>
+                        <option value="B">B</option>
+                        <option value="C">C</option>
+                        <option value="D">D</option>
+                        <option value="E">E</option>
+                        <option value="F">F</option>
+                        <option value="G">G</option>
+                        <option value="GS">GS</option>
+                        <option value="H">H</option>
+                        <option value="S">S</option>
+                        <option value="JZ">JZ</option>
+                        <option value="L">L</option>
+                        <option value="M">M</option>
+                        <option value="N">N</option>
+                        <option value="Q">Q</option>
+                        <option value="R">R</option>
+                        <option value="SIR">SIR</option>
+                        <option value="W">W</option>
+                    </select></p>
                 </div>
             </div>
         </div>
@@ -380,10 +400,6 @@
             zoom: 11
         });
 
-        //prep for address searching
-        let searchedAddressCoordinates = null;
-        let searchedAddressMarker = null;
-
         //create legend
         const legend = document.getElementById('legend');
         map.addControl({
@@ -391,7 +407,11 @@
             onRemove: () => legend.remove()
         }, 'bottom-right');
 
-        //address search
+        //prep for address searching
+        let searchedAddressCoordinates = null;
+        let searchedAddressMarker = null;
+
+         //address search
         const addressForm = document.getElementById('address-search');
         const addressInput = document.getElementById('address');
         const searchStatus = document.getElementById('search-status');
@@ -470,9 +490,55 @@
             }
         });
 
+        //jumping to neighborhoods for neighborhood links in step
+        document.getElementById('bay-ridge-link').addEventListener('click', (event) => {
+            event.preventDefault();
+            map.flyTo({
+                center: [-74.04, 40.625],
+                zoom: 13,
+                speed: 0.8
+            });
+        });
+        document.getElementById('park-slope-link').addEventListener('click', (event) => {
+            event.preventDefault();
+            map.flyTo({
+                center: [-73.99, 40.67],
+                zoom: 13,
+                speed: 0.8
+            });
+        });
+        document.getElementById('riverdale-spuyten-duyvil-link').addEventListener('click', (event) => {
+            event.preventDefault();
+            map.flyTo({
+                center: [-73.92, 40.89],
+                zoom: 12.5,
+                speed: 0.8
+            });
+        });
 
-        //map display
+        //filter by train
+        function applyTrainRoute(route) {
+            map.setFilter(
+                'subway',
+                route ? ['==', ['get', 'route_shor'], route] : null
+            );
+
+            map.setFilter(
+                'bagel-points',
+                route
+                    ? ['in', route, ['split', ['coalesce', ['get', 'Subways'], ''], ' ']]
+                    : null
+            );
+        }
+
+        document.getElementById('train-route').addEventListener('change', (event) => {
+            applyTrainRoute(event.target.value);
+        });
+
+
+        //map 
         map.on('load', async () => {
+            //prepare to display points as randomized sesame seed icons
             const bagelIcons = ['blackses', 'brownses', 'sesame'];
             const [bagelShops, ...images] = await Promise.all([
                 fetch('nycbagels/bagelshops.geojson').then(response => {
@@ -493,34 +559,11 @@
                 };
             });
 
-            // Add Raster Distance Layer
-            map.addSource('bagel-distance', {
-                type: 'image',
-                url: 'nycbagels/bageldistance.png',
-                coordinates: [
-                [-74.338541, 40.937139], // Top-Left
-                [-73.610963, 40.936980], // Top-Right
-                [-73.613796, 40.449597], // Bottom-Right
-                [-74.336076, 40.449755]  // Bottom-Left
-                ]
-            });
-
-            map.addLayer({
-                id: 'distance-layer',
-                type: 'raster',
-                source: 'bagel-distance',
-                paint: {
-                'raster-opacity': 0,
-                'raster-opacity-transition': { duration: 600 }
-                }
-            });
-
             // Add Polygon layers
             map.addSource('thiessen', {
                 type: 'geojson',
                 data: 'nycbagels/thiessenpolys.geojson'
             });
-
             map.addLayer({
                 id: 'nearestneighbor',
                 type: 'fill',
@@ -528,7 +571,7 @@
                 paint: {
                 'fill-color': 'rgba(246, 210, 171, 0.85)',
                 'fill-opacity': 0,
-                'fill-opacity-transition': { duration: 600 },
+                'fill-opacity-transition': { duration: 600 }
                 }
             });
             map.addLayer({
@@ -537,29 +580,67 @@
                 source: 'thiessen',
                 paint: {
                     'line-color': 'white',
-                    'line-width': 1.3
+                    'line-width': 1.3,
+                    'line-opacity': 0,
+                    'line-opacity-transition': { duration: 600 }
                 }
             });
 
             map.addSource('neighborhood', {
                 type: 'geojson',
-                data: 'nycbagels/thiessenpolys.geojson'
+                data: 'nycbagels/neighborhoods.geojson'
             });
-
             map.addLayer({
-                id: 'nta-choropleth',
+                id: 'bagelhoods',
                 type: 'fill',
-                source: 'nyc-ntas',
+                source: 'neighborhood',
                 paint: {
                 'fill-color': [
-                    'interpolate', ['linear'], ['get', 'bagel_count'],
-                    0, '#fef0d9',
-                    3, '#fdcc8a',
-                    8, '#fc8d59',
-                    15, '#d7301f'
+                    'step', ['get', 'ShopCount'],
+                    '#feefd2', //0
+                    1, '#f6d2ab', //1-4
+                    4, '#eeb483', //4-7
+                    7, '#e09d71', //7-10
+                    10, '#c5744d' //10+
                 ],
                 'fill-opacity': 0,
                 'fill-opacity-transition': { duration: 600 }
+                }
+            });
+            map.addLayer({
+                id: 'bagelhoods-outline',
+                type: 'line',
+                source: 'neighborhood',
+                paint: {
+                    'line-color': 'white',
+                    'line-width': 1.3,
+                    'line-opacity': 0,
+                    'line-opacity-transition': { duration: 600 }
+                }
+            });
+
+            //Add Subway Lines
+            map.addSource('subway-lines', {
+                type: 'geojson',
+                data: 'nycbagels/subways.geojson',
+                tolerance: 0
+            });
+            map.addLayer({
+                id: 'subway',
+                type: 'line',
+                source: 'subway-lines',
+                layout: {
+                    'line-cap': 'round',
+                    'line-join': 'round'
+                },
+                paint: {
+                    'line-color': [
+                        'to-color',
+                        ['concat', '#', ['get', 'color']]
+                    ],
+                    'line-width': 2,
+                    'line-opacity': 0,
+                    'line-opacity-transition': { duration: 600 }
                 }
             });
 
@@ -594,13 +675,13 @@
         function initScrollytelling() {
         const scroller = window.scrollama();
 
-        // Define camera and layer states for each chapter
+        // Define camera and layer states for each chapter in scroll
         const chapters = {
             intro: {
             center: [-74.04, 40.70],
             zoom: 9.5,
             pitch: 0,
-            layers: { 'distance-layer': 0, 'nearestneighbor': 0, 'nta-choropleth': 0, 'bagel-points': 1 },
+            layers: { 'nearestneighbor': 0, 'nearestneighbor-outline': 0, 'bagelhoods': 0, 'bagelhoods-outline': 0, 'subway': 0, 'bagel-points': 1 },
             legend: `
                 <h4>NYC Bagel Shops</h4>
                 <div class="legend-item">
@@ -614,7 +695,7 @@
             zoom: 11.5,
             pitch: 30,
             filter: ['==', ['get', 'Borough'], 'Manhattan'],
-            layers: { 'distance-layer': 0, 'nearestneighbor': 0, 'nta-choropleth': 0, 'bagel-points': 1 },
+            layers: { 'nearestneighbor': 0, 'nearestneighbor-outline': 0, 'bagelhoods': 0, 'bagelhoods-outline': 0, 'subway': 0, 'bagel-points': 1 },
             legend: `
                 <h4>NYC Bagel Shops</h4>
                 <div class="legend-item">
@@ -627,7 +708,7 @@
             center: [-74.04, 40.70],
             zoom: 9.5,
             pitch: 0,
-            layers: { 'distance-layer': 0, 'nearestneighbor': 1, 'nta-choropleth': 0, 'bagel-points': 1 },
+            layers: { 'nearestneighbor': 1, 'nearestneighbor-outline': 1, 'bagelhoods': 0, 'bagelhoods-outline': 0, 'subway': 0, 'bagel-points': 1 },
             legend: `
                 <h4>NYC Bagel Shops</h4>
                 <div class="legend-item">
@@ -637,20 +718,40 @@
                 `
             },
             neighborhoods: {
-            center: [-73.98, 40.76],
-            zoom: 11.5,
+            center: [-74.04, 40.70],
+            zoom: 9.5,
             pitch: 0,
-            layers: { 'distance-layer': 0, 'nta-choropleth': 0.75, 'bagel-points': 1 },
+            layers: { 'nearestneighbor': 0, 'nearestneighbor-outline': 0, 'bagelhoods': 0.9, 'bagelhoods-outline': 1, 'subway': 0, 'bagel-points': 1 },
             legend: `
-                <h4>Shops per Neighborhood</h4>
-                <div class="legend-item"><span class="legend-swatch" style="background:#fef0d9"></span>0 – 2 shops</div>
-                <div class="legend-item"><span class="legend-swatch" style="background:#fdcc8a"></span>3 – 7 shops</div>
-                <div class="legend-item"><span class="legend-swatch" style="background:#fc8d59"></span>8 – 14 shops</div>
-                <div class="legend-item"><span class="legend-swatch" style="background:#d7301f"></span>15+ shops</div>
+                <h4>NYC Bagel Shops</h4>
+                <div class="legend-item">
+                    <span class="legend-img"><img src="nycbagels/sesame.png"><img src="nycbagels/blackses.png"><img src="nycbagels/brownses.png"></span>
+                    <span>Bagel Shop Location</span>
+                </div>
+                <h4>Number of Shops</h4>
+                <div class="legend-item"><span class="legend-swatch" style="background:#feefd2"></span>0 shops</div>
+                <div class="legend-item"><span class="legend-swatch" style="background:#f6d2ab"></span>1 – 4 shops</div>
+                <div class="legend-item"><span class="legend-swatch" style="background:#eeb483"></span>4 – 7 shops</div>
+                <div class="legend-item"><span class="legend-swatch" style="background:#e09d71"></span>7 – 10 shops</div>
+                <div class="legend-item"><span class="legend-swatch" style="background:#c5744d"></span>10+ shops</div>
+                `
+            },
+            trains: {
+            center: [-74.04, 40.70],
+            zoom: 9.5,
+            pitch: 0,
+            layers: { 'nearestneighbor': 0, 'nearestneighbor-outline': 0, 'bagelhoods': 0, 'bagelhoods-outline': 0, 'subway': 1, 'bagel-points': 1 },
+            legend: `
+                <h4>NYC Bagel Shops</h4>
+                <div class="legend-item">
+                    <span class="legend-img"><img src="nycbagels/sesame.png"><img src="nycbagels/blackses.png"><img src="nycbagels/brownses.png"></span>
+                    <span>Bagel Shop Location</span>
+                </div> 
                 `
             }
         };
 
+        //set up scrolling to follow details for each chapter
         scroller
             .setup({
             step: '.step',
@@ -667,6 +768,7 @@
                 searchedAddressCoordinates = null;
             }
 
+            //reset bagel points filter when leaving nearest neighbor step
             const state = chapters[response.element.dataset.step];
             if (!state) {
                 legend.replaceChildren();
@@ -683,6 +785,16 @@
                 ? 14
                 : state.zoom;
 
+            //reset trains filter when leaving trains step
+            const isTrainsStep = response.element.dataset.step === 'trains';
+            const trainRoute = document.getElementById('train-route');
+
+            if (!isTrainsStep) {
+                trainRoute.value = '';
+                map.setFilter('subway', null);
+            }
+
+            //general zoom for each step
             map.flyTo({
                 center: cameraCenter,
                 zoom: cameraZoom,
@@ -690,16 +802,17 @@
                 speed: 0.8
             });
 
-            // Update layer opacities
-            map.setPaintProperty('distance-layer', 'raster-opacity', state.layers['distance-layer']);
+            // Update layer opacities for each step
             map.setPaintProperty('nearestneighbor', 'fill-opacity', state.layers['nearestneighbor']);
-            map.setPaintProperty('nta-choropleth', 'fill-opacity', state.layers['nta-choropleth']);
+            map.setPaintProperty('nearestneighbor-outline', 'line-opacity', state.layers['nearestneighbor-outline']);
+            map.setPaintProperty('bagelhoods', 'fill-opacity', state.layers['bagelhoods']);
+            map.setPaintProperty('bagelhoods-outline', 'line-opacity', state.layers['bagelhoods-outline']);
+            map.setPaintProperty('subway', 'line-opacity', state.layers['subway']);
             map.setPaintProperty('bagel-points', 'icon-opacity', state.layers['bagel-points']);
             });
 
         window.addEventListener('resize', scroller.resize);
         }
-
 
     </script>
 
