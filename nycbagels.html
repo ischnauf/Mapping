@@ -145,7 +145,7 @@
         .bagel-photo{
             position: static;
             width: 25vw;
-            height: 35vw;
+            height: auto;
             margin: 3vw 4vw 3vw 3vw;
         }
         .article1{
@@ -180,7 +180,7 @@
         /*map and scrolling*/
         .bagelmap {
             position: relative;
-            padding-bottom: 20vh;
+            padding-bottom: 30vh;
         }
         h4{
             position: static;
@@ -277,6 +277,85 @@
             font: inherit;
             padding: 8px;
         }
+
+        /*timeline*/
+        .dates{
+            width: 100vw;
+            height: auto;
+            margin-top: -30vh;
+            padding-bottom: 30vh;
+        }
+        .dates__heading {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            padding: 0;
+            background-color: #f8f6ef;
+            width: 100vw;
+            text-align: center;
+        }
+
+        .dates__heading h3 {
+            width: 96vw;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .timeline {
+            display: grid;
+            grid-template-columns: minmax(7vw, 12vw) minmax(0, 1fr);
+            gap: 2vw;
+            width: calc(100%-4vw);
+            max-width: 80vw;
+            margin: 2vw auto 0;
+            align-items: start;
+        }
+
+        .timeline__nav {
+            position: sticky;
+            top: 8vh;
+            align-self: start;
+            font-family: 'PT Serif';
+        }
+        .timeline__nav ol {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .timeline__nav li {
+            margin: 0 0 0.75vw;
+            padding: 0.4vw 0;
+            color: #000000;
+            border-bottom: 1px dotted rgba(0, 0, 0, 0.8);
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+        .timeline__nav li.active {
+            color: #f94125;
+            font-weight: bold;
+            transform: scale(1.08);
+        }
+
+        .timeline__chapter {
+            max-width: none;
+            min-height: 40vh;
+            margin: 0;
+            padding: 1vw 1.5vw 3vw;
+            border-left: 2px solid #000000;
+            opacity: 0.35;
+            transition: opacity 0.4s ease;
+        }
+        .timeline__chapter.is-active {
+            opacity: 1;
+        }
+        .timeline__chapter h4 {
+            width: auto;
+            margin-top: 0;
+            text-align: left;
+        }
+        .timeline__chapter p {
+            width: auto;
+        }
+
     </style>
 </head> 
 
@@ -386,6 +465,38 @@
                 </div>
             </div>
         </div>
+
+        <div class="dates">
+            <header class="dates__heading">
+                <h3>Bagel History Timeline</h3>
+            </header>
+            <div class="timeline">
+                <nav class="timeline__nav" aria-label="Timeline dates">
+                    <ol>
+                        <li data-year="1993"><span>1993</span></li>
+                        <li data-year="2018"><span>2018</span></li>
+                        <li data-year="2022"><span>2022</span></li>
+                    </ol>
+                </nav>
+                <div class="timeline__chapters">
+                    <article class="timeline__chapter" data-year="1993">
+                        <h4>1993</h4>
+                        <p>Add the event for this year here.</p>
+                    </article>
+
+                    <article class="timeline__chapter" data-year="2018">
+                        <h4>2018</h4>
+                        <p>Add the event for this year here.</p>
+                    </article>
+
+                    <article class="timeline__chapter" data-year="2022">
+                        <h4>2022</h4>
+                        <p>Bagel shop locations were compiled for the map.</p>
+                    </article>
+                </div>
+            </div>
+        </div>
+
     </div>
 
 
@@ -813,6 +924,39 @@
 
         window.addEventListener('resize', scroller.resize);
         }
+
+
+        // timeline using scrollama
+        const timelineScroller = window.scrollama();
+        const timelineChapters = document.querySelectorAll('.timeline__chapter');
+        const timelineYears = document.querySelectorAll('.timeline__nav li');
+
+        timelineScroller
+            .setup({
+                step: '.timeline__chapter',
+                container: '.storymap',
+                offset: 0.4
+            })
+            .onStepEnter(({ element }) => {
+                const year = element.dataset.year;
+
+                timelineChapters.forEach((chapter) => {
+                    chapter.classList.toggle('is-active', chapter === element);
+                });
+
+                timelineYears.forEach((item) => {
+                    const isActive = item.dataset.year === year;
+                    item.classList.toggle('active', isActive);
+
+                    if (isActive) {
+                        item.setAttribute('aria-current', 'location');
+                    } else {
+                        item.removeAttribute('aria-current');
+                    }
+                });
+            });
+
+        window.addEventListener('resize', timelineScroller.resize);
 
     </script>
 
