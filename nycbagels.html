@@ -4,11 +4,10 @@
     <meta charset="UTF-8">
     <title>NYC Bagels</title> 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="image" property="og:image" content="">
+    <meta name="image" property="og:image" content="index/nycbagels.png">
     <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@^6.21.0/dist/maplibre-gl.css"/>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/scrollama/3.2.0/scrollama.min.js"></script>
     <style>
-
     /*site heading*/
         @font-face {
             font-family: 'westfalia';
@@ -136,7 +135,7 @@
             justify-content: center;
         }
         .bagelinfo{
-            width: 98vw;
+            width: 96vw;
             display: flex;
             flex-direction: row;
             border-bottom: 1px solid;
@@ -264,6 +263,32 @@
             height: 1vw;
             margin: 0 5px 0 0;
         }
+        /*popups*/
+        .maplibregl-popup-content{
+            background-color: rgb(248, 246, 239, 0.85);
+            padding: 14px 18px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            font-size: 1.2vw;
+            line-height: 1.5;
+            font-family: 'PT Serif';
+        }
+        .maplibregl-popup-anchor-top .maplibregl-popup-tip,
+        .maplibregl-popup-anchor-top-left .maplibregl-popup-tip,
+        .maplibregl-popup-anchor-top-right .maplibregl-popup-tip {
+            border-bottom-color: rgb(248, 246, 239, 0.85) !important;
+        }
+        .maplibregl-popup-anchor-bottom .maplibregl-popup-tip,
+        .maplibregl-popup-anchor-bottom-left .maplibregl-popup-tip,
+        .maplibregl-popup-anchor-bottom-right .maplibregl-popup-tip {
+            border-top-color: rgb(248, 246, 239, 0.85) !important;
+        }
+        .maplibregl-popup-anchor-left .maplibregl-popup-tip {
+            border-right-color: rgb(248, 246, 239, 0.85) !important;
+        }
+        .maplibregl-popup-anchor-right .maplibregl-popup-tip {
+            border-left-color: rgb(248, 246, 239, 0.85) !important;
+        }
 
         /*address search*/
         #address-search {
@@ -280,7 +305,7 @@
 
         /*timeline*/
         .dates{
-            width: 100vw;
+            width: 98vw;
             height: auto;
             margin-top: -30vh;
             padding-bottom: 30vh;
@@ -337,7 +362,7 @@
 
         .timeline__chapter {
             max-width: none;
-            min-height: 40vh;
+            min-height: 30vh;
             margin: 0;
             padding: 1vw 1.5vw 3vw;
             border-left: 2px solid #000000;
@@ -356,6 +381,54 @@
             width: auto;
         }
 
+        /*footer*/
+        .footer{
+            width: 100vw;
+            height: auto;
+            display: flex;
+            justify-content: center;
+            margin-top: -28vh;
+            padding-bottom: 2vh;
+        }
+        .about{
+            border-top: 2px solid;
+            width: 96vw;
+            display: flex;
+            flex-direction: row;
+            align-items: stretch;
+        }
+        .footer-section{
+            margin-top: 1.5vh;
+            border-right: 1px solid;
+            height: auto;
+            flex: 1;
+            min-width: 0;
+        }
+        .about img{
+            width: 1vw;
+            height: 1vw;
+            margin: 0;
+        }
+        .about p{
+           width: auto;
+           padding: 10px 0;
+           text-align: left;
+        }
+
+        .footer-section:last-child {
+            display: flex;
+            flex-direction: column;
+            border-right: none;
+        }
+        .footer-section:last-child p {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .return {
+            margin-top: auto;
+            align-self: flex-end;
+        }
     </style>
 </head> 
 
@@ -372,9 +445,9 @@
 
     <div class="storymap">
 
-        <div class="intro">
+        <div class="intro" id="top">
             <h1>How Far am I from a Bagel in NYC?</h1>
-            <h2><a href="https://www.google.com/maps/d/u/0/viewer?hl=en&mid=1ickl3bor0Djz5lX_hYANE7qwJ4-GMLJK&ll=40.64046783148982%2C-73.69767498291095&z=10">Bagel shop locations as compiled in 2022</a> via Google Maps by <a href="https://www.bagelup.com/">BagelUp</a> and geocoded using Google's API.</h2>
+            <h2>BAGEL EDITION | New York City</h2>
         </div>
 
         <div class="history">
@@ -388,8 +461,6 @@
                             their recipes were originally brought over by Jewish immigrants from Eastern Europe in the 1800s, who established so many bakeries
                             that they formed bagel baker unions such as the Bagel Bakers Local 338. By the mid-20th century they were quickly increasing in 
                             popularity among the general population, joining the classic pizza slice and hot dog as perfect on-the-go foods for New Yorkers.
-                            
-                        
                         </p>
                         <p>&emsp; The bagel's signature taste and texture come from its unique creation process, which includes boiling in water with barley malt 
                             to give its distinct flavor before baking on boards that have been wetted with water. Today's bagels receive a multitude of toppings including sesame seeds, poppy seeds, cinnamon sugar, jalapenos, or onion, and
@@ -432,7 +503,7 @@
                 </div>
                 <div class="step" data-step="trains">
                     <h4>Bagels Underground</h4>
-                    <p>&emsp; While New York is a walking city, sometimes your feet hurt and you want to maximize your bagel access via train. When we examine how many bagel shops each line has within 500ft of its stations, the F and R lines pull ahead with 13 bagel shops each. Select each line to view only the bagel shops it contains along its route... and maybe when you're hungry avoid lines like the 2 or D that travel long distances with only 1 or 2 bagel shops within 500ft of their stops.<br>
+                    <p>&emsp; While New York is a walking city, sometimes your feet hurt and you want to maximize your bagel access via train. When we examine how many bagel shops each line has within 500ft of its stations, the F and R lines pull ahead with 13 bagel shops each. Select each line to view only the bagel shops it contains along its route... and maybe when you're hungry avoid lines like the 2, 3, or D that travel long distances with only 1 or 2 bagel shops within 500ft of their stops.<br>
                     &emsp; <label for="train-route">Choose a subway line:</label>
                     <select id="train-route">
                         <option value="">All lines</option>
@@ -468,31 +539,114 @@
 
         <div class="dates">
             <header class="dates__heading">
-                <h3>Bagel History Timeline</h3>
+                <h3>Notable Events in Bagel History</h3>
             </header>
             <div class="timeline">
                 <nav class="timeline__nav" aria-label="Timeline dates">
                     <ol>
-                        <li data-year="1993"><span>1993</span></li>
-                        <li data-year="2018"><span>2018</span></li>
-                        <li data-year="2022"><span>2022</span></li>
+                        <li data-year="1610"><span>1610</span></li>
+                        <li data-year="1683"><span>1683</span></li>
+                        <li data-year="1872"><span>1872</span></li>
+                        <li data-year="1900"><span>1900</span></li>
+                        <li data-year="1909"><span>1909</span></li>
+                        <li data-year="1928"><span>1928</span></li>
+                        <li data-year="1951"><span>1951</span></li>
+                        <li data-year="1958"><span>1958</span></li>
+                        <li data-year="1971"><span>1971</span></li>
+                        <li data-year="1984"><span>1984</span></li>
+                        <li data-year="1995"><span>1995</span></li>
+                        <li data-year="2008"><span>2008</span></li>
+                        <li data-year="2016"><span>2016</span></li>
                     </ol>
                 </nav>
                 <div class="timeline__chapters">
-                    <article class="timeline__chapter" data-year="1993">
-                        <h4>1993</h4>
-                        <p>Add the event for this year here.</p>
+                    <article class="timeline__chapter" data-year="1610">
+                        <h4>1610</h4>
+                        <p>The earliest printed mention of the bagel occurs in Poland, as a recommended gift to women after childbirth.</p>
                     </article>
+                    <article class="timeline__chapter" data-year="1683">
+                        <h4>1683</h4>
+                        <p>A bagel legend is born, with claims appearing that the treat was made by a baker to celebrate the King of Poland's victory over the Ottomans in Vienna.</p>
+                    </article>
+                    <article class="timeline__chapter" data-year="1872">
+                        <h4>1872</h4>
+                        <p>William Lawrence, a New York dairyman, introduces the United States to cream cheese a.k.a. the classic schmear.</p>
+                    </article>
+                    <article class="timeline__chapter" data-year="1900">
+                        <h4>1900</h4>
+                        <p>At least 70 bakeries serving bagels are in business in the Lower East Side due to immigration of Eastern European jews.</p>
+                    </article>
+                    <article class="timeline__chapter" data-year="1909">
+                        <h4>1909</h4>
+                        <p>Amid rising workers' rights concerns, Manhattan bakers go on strike and win union recognition.</p>
+                    </article>
+                    <article class="timeline__chapter" data-year="1928">
+                        <h4>1928</h4>
+                        <p>Kraft merges with Phenix Cheese, gaining the formula and trademark for Philadelphia Cream Cheese.</p>
+                    </article>
+                    <article class="timeline__chapter" data-year="1951">
+                        <h4>1951</h4>
+                        <p>Broadway debuts the show "Bagels and Yox", serving bagels to audience members at intermission.</p>
+                    </article>
+                    <article class="timeline__chapter" data-year="1958">
+                        <h4>1958</h4>
+                        <p>Daniel Thompson begins building the Thompson Bagel Machine in his garage, which would go on to industrialize the bagel-making process and make them available to everyday consumers.</p>
+                    </article>
+                    <article class="timeline__chapter" data-year="1971">
+                        <h4>1971</h4>
+                        <p>Due to the industrialized, pre-sliced competition from the Lender Brothers in Connecticut, Bagel Bakers Local 338 dissolves back into a broader baker's union.</p>
+                    </article>
+                    <article class="timeline__chapter" data-year="1984">
+                        <h4>1984</h4>
+                        <p>Kraft buys out the Lender Brothers and launches a joint advertising campaign for frozen, pre-sliced bagels with Philadelphia cream cheese.</p>
+                    </article>
+                    <article class="timeline__chapter" data-year="1995">
+                        <h4>1995</h4>
+                        <p>Einstein Bros. Bagels is launched and buys up local chains to become the first national bagel chain.</p>
+                    </article>
+                    <article class="timeline__chapter" data-year="2008">
+                        <h4>2008</h4>
+                        <p>Astronaut Greg Chamitoff brings sesame seed bagels from his family's Montreal shop to the International Space Station, marking the first bagels to make it to space.</p>
+                    </article>
+                    <article class="timeline__chapter" data-year="2016">
+                        <h4>2016</h4>
+                        <p>A video of rainbow bagels from The Bagel Store in Williamsburg, Brooklyn goes so viral that the shop has to briefly close to catch up to demand.</p>
+                    </article>
+                </div>
+            </div>
+        </div>
 
-                    <article class="timeline__chapter" data-year="2018">
-                        <h4>2018</h4>
-                        <p>Add the event for this year here.</p>
-                    </article>
-
-                    <article class="timeline__chapter" data-year="2022">
-                        <h4>2022</h4>
-                        <p>Bagel shop locations were compiled for the map.</p>
-                    </article>
+        <div class="footer">
+            <div class="about">
+                <div class="footer-section">
+                    <p>DATA<br><br>
+                        <img src="nycbagels/blackses.png" style="transform:rotate(65deg)">
+                        <a href="https://www.google.com/maps/d/u/0/viewer?hl=en&mid=1ickl3bor0Djz5lX_hYANE7qwJ4-GMLJK&ll=40.64046783148982%2C-73.69767498291095&z=10">Bagel shop locations as compiled in 2022</a> via Google Maps by <a href="https://www.bagelup.com/">BagelUp</a> and geocoded using Google's API<br>
+                        <img src="nycbagels/brownses.png" style="transform:rotate(-15deg)">
+                        <a href="https://www.nyc.gov/opendata">NYC Borough and Neighborhood poygons</a> from NYC Open Data<br>
+                        <img src="nycbagels/sesame.png" style="transform:rotate(-120deg)">
+                        <a href="https://services5.arcgis.com/OKgEWPlJhc3vFb8C/arcgis/rest/services/MTA_Subway_Routes_Stops/FeatureServer">MTA Subway lines and stops</a> developed by NYCEDC from GTFS data feeds from the MTA
+                    </p>
+                </div>
+                <div class="footer-section">
+                    <p>TECH STACK<br><br>
+                        <img src="nycbagels/brownses.png" style="transform:rotate(-15deg)">
+                        QGIS - data prep, nearest neighbor interpolation, conversion to GeoJSON<br>
+                        <img src="nycbagels/blackses.png" style="transform:rotate(65deg)">
+                        MapLibre GL JS - interactive maps with dynamic styling and smooth animations<br>
+                        <img src="nycbagels/sesame.png" style="transform:rotate(-120deg)">
+                        Scrollama.js - scroll-driven interactions with the map and timeline<br>
+                        <img src="nycbagels/brownses.png" style="transform:rotate(-15deg)">
+                        OpenFreeMap - Positron basemap tiles<br>
+                        <img src="nycbagels/blackses.png" style="transform:rotate(65deg)">
+                        Nominatim - geocoding address search<br>
+                    </p>
+                </div>
+                <div class="footer-section">
+                    <p>CREDITS<br><br>
+                    Developed by Ilana Schnaufer in late 2026/early 2027<br>
+                    <a class="return" href="#top">RETURN TO START</a>
+                    </p>
                 </div>
             </div>
         </div>
@@ -521,6 +675,8 @@
         //prep for address searching
         let searchedAddressCoordinates = null;
         let searchedAddressMarker = null;
+
+        let shopPopup = null;
 
          //address search
         const addressForm = document.getElementById('address-search');
@@ -649,7 +805,7 @@
 
         //map 
         map.on('load', async () => {
-            //prepare to display points as randomized sesame seed icons
+            //prepare images to display points as randomized sesame seed icons
             const bagelIcons = ['blackses', 'brownses', 'sesame'];
             const [bagelShops, ...images] = await Promise.all([
                 fetch('nycbagels/bagelshops.geojson').then(response => {
@@ -779,6 +935,26 @@
                 }
             });
 
+            //popups for bagel shops
+            map.on('click', 'bagel-points', (e) => {
+                const coordinates = e.features[0].geometry.coordinates.slice();
+                const name = e.features[0].properties.Name;
+                const address = e.features[0].properties.Address.split(",")[0].trim();
+
+                shopPopup?.remove();
+                shopPopup = new maplibregl.Popup()
+                    .setLngLat(coordinates)
+                    .setHTML(`<strong>${name}</strong><br>${address}`)
+                    .addTo(map);
+            });
+
+            map.on('mouseenter', 'bagel-points', () => {
+                map.getCanvas().style.cursor = 'pointer';
+            });
+            map.on('mouseleave', 'bagel-points', () => {
+                map.getCanvas().style.cursor = '';
+            });
+
             // Initialize Scrollama after layers exist
             initScrollytelling();
         });
@@ -869,7 +1045,13 @@
             container: '.storymap',
             offset: 0.3
             })
+
             .onStepEnter((response) => {
+
+            //remove previous popups
+            shopPopup?.remove();
+            shopPopup = null;
+            
             // Highlight active card
             document.querySelectorAll('.step').forEach(el => el.classList.remove('is-active'));
             response.element.classList.add('is-active');
